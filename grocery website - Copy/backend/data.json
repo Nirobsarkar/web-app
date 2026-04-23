@@ -1,0 +1,53 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Alex Johnson",
+      "email": "alex@travelms.com",
+      "password": "travel123",
+      "avatar": "AJ"
+    },
+    {
+      "id": 2,
+      "name": "Sarah Williams",
+      "email": "sarah@travelms.com",
+      "password": "travel123",
+      "avatar": "SW"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "BK001",
+      "userId": 1,
+      "source": "New Delhi",
+      "destination": "Mumbai",
+      "date": "2026-04-25",
+      "status": "Active",
+      "type": "Express Train",
+      "price": 2450,
+      "createdAt": "2026-04-20T08:00:00Z"
+    },
+    {
+      "id": "BK002",
+      "userId": 1,
+      "source": "Mumbai",
+      "destination": "Goa",
+      "date": "2026-04-28",
+      "status": "Pending",
+      "type": "Bus",
+      "price": 890,
+      "createdAt": "2026-04-21T10:30:00Z"
+    },
+    {
+      "id": "BK003",
+      "userId": 1,
+      "source": "Bangalore",
+      "destination": "Hyderabad",
+      "date": "2026-04-15",
+      "status": "Completed",
+      "type": "Flight",
+      "price": 5200,
+      "createdAt": "2026-04-10T14:00:00Z"
+    }
+  ]
+}

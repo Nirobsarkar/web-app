@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<title>Live Tracking – VoyageMS</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><span class="logo-icon">✈</span><span class="logo-text">VoyageMS</span></div>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-avatar" id="userAvatar">AJ</div>
+      <div class="user-info">
+        <div class="user-name" id="userName">Alex Johnson</div>
+        <div class="user-role">Traveler</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link"><span class="link-icon">📊</span> Dashboard</a>
+      <a href="booking.html" class="sidebar-link"><span class="link-icon">🎫</span> Book Trip</a>
+      <a href="tracking.html" class="sidebar-link active"><span class="link-icon">🗺️</span> Track Trip</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-link logout-btn" onclick="logout()"><span class="link-icon">🚪</span> Logout</button>
+    </div>
+  </aside>
+
+  <main class="main-content tracking-main">
+    <header class="topbar">
+      <div>
+        <h1 class="page-title">Live Vehicle Tracking</h1>
+        <p class="page-sub">Real-time GPS position updated every 2.5 seconds</p>
+      </div>
+      <div class="topbar-actions">
+        <div class="live-badge" id="liveBadge">
+          <span class="live-dot"></span> CONNECTING...
+        </div>
+      </div>
+    </header>
+
+    <div class="tracking-layout">
+      <!-- Map -->
+      <div class="map-wrapper">
+        <div id="map"></div>
+        <div class="map-overlay-info" id="mapInfo">
+          Waiting for signal...
+        </div>
+      </div>
+
+      <!-- Info panel -->
+      <div class="tracking-panel">
+        
+        <div class="vehicle-selector">
+          <button class="btn btn-outline active-selector" id="sel-flight" onclick="selectVehicle('flight')">✈️ Flight</button>
+          <button class="btn btn-outline" id="sel-train" onclick="selectVehicle('train')">🚄 Train</button>
+          <button class="btn btn-outline" id="sel-bus" onclick="selectVehicle('bus')">🚌 Bus</button>
+        </div>
+
+        <div class="vehicle-card">
+          <div class="vehicle-header">
+            <div class="vehicle-icon">🚌</div>
+            <div>
+              <div class="vehicle-id" id="vehicleId">VH-2024-DELTA</div>
+              <div class="vehicle-type">Express Coach</div>
+            </div>
+          </div>
+          <div class="vehicle-stats">
+            <div class="v-stat">
+              <div class="v-stat-label">Speed</div>
+              <div class="v-stat-value" id="vSpeed">— km/h</div>
+            </div>
+            <div class="v-stat">
+              <div class="v-stat-label">Heading</div>
+              <div class="v-stat-value" id="vHeading">—°</div>
+            </div>
+            <div class="v-stat">
+              <div class="v-stat-label">Latitude</div>
+              <div class="v-stat-value" id="vLat">—</div>
+            </div>
+            <div class="v-stat">
+              <div class="v-stat-label">Longitude</div>
+              <div class="v-stat-value" id="vLng">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="route-info-card">
+          <h3>Route Information</h3>
+          <div class="route-step">
+            <div class="step-dot step-done"></div>
+            <div class="step-info">
+              <div class="step-label">Origin</div>
+              <div class="step-value">New Delhi, IND</div>
+            </div>
+          </div>
+          <div class="route-line"></div>
+          <div class="route-step">
+            <div class="step-dot step-active pulse"></div>
+            <div class="step-info">
+              <div class="step-label">Current Position</div>
+              <div class="step-value" id="currentPos">Calculating...</div>
+            </div>
+          </div>
+          <div class="route-line"></div>
+          <div class="route-step">
+            <div class="step-dot"></div>
+            <div class="step-info">
+              <div class="step-label">Destination</div>
+              <div class="step-value">Mumbai, IND</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="updates-card">
+          <h3>Live Updates</h3>
+          <div id="updatesFeed" class="updates-feed">
+            <div class="update-item">Connecting to tracking server...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/tracking.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<title>VoyageMS – Travel Management System</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="home-body">
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">✈</span> VoyageMS
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="login.html" class="nav-link">Login</a>
+      <a href="booking.html" class="nav-link" onclick="return guardRoute()">Book Trip</a>
+      <a href="dashboard.html" class="nav-link" onclick="return guardRoute()">Dashboard</a>
+    </div>
+    <div class="nav-actions" id="navActions">
+      <a href="login.html" class="btn btn-outline">Login</a>
+      <a href="login.html" class="btn btn-primary">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-badge">🌍 Real-Time Travel Tracking</span>
+    <h1 class="hero-title">Your Journey,<br><span class="gradient-text">Managed Perfectly</span></h1>
+    <p class="hero-subtitle">Book trips, track vehicles in real-time, and manage your entire travel experience from one powerful dashboard.</p>
+    <div class="hero-cta">
+      <a href="login.html" class="btn btn-primary btn-lg">Start Booking</a>
+      <a href="tracking.html" class="btn btn-glass btn-lg">Live Tracking →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">12K+</span><span class="stat-label">Trips Booked</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">98%</span><span class="stat-label">On Time</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">Live</span><span class="stat-label">GPS Tracking</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll to explore</span>
+    <div class="scroll-arrow">↓</div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <div class="section-header">
+      <h2>Everything You Need to Travel Smart</h2>
+      <p>A complete platform for booking, tracking, and managing your journeys.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🗺️</div>
+        <h3>Real-Time Tracking</h3>
+        <p>Watch your vehicle move on a live map with GPS accuracy updated every 2 seconds.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎫</div>
+        <h3>Instant Booking</h3>
+        <p>Book flights, trains, and buses in seconds. Get instant confirmation and e-tickets.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Smart Dashboard</h3>
+        <p>View all your trips, history, and analytics in a clean, professional dashboard.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <h3>Live Alerts</h3>
+        <p>Get real-time notifications on departure, arrival, and route changes instantly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">✈</span> VoyageMS
+        <p>Professional travel management for the modern traveler.</p>
+      </div>
+      <div class="footer-links">
+        <a href="login.html">Login</a>
+        <a href="booking.html">Book Trip</a>
+        <a href="tracking.html">Track</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 VoyageMS. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+function guardRoute() {
+  const user = localStorage.getItem('tms_user');
+  if (!user) { window.location.href = 'login.html'; return false; }
+  return true;
+}
+const user = localStorage.getItem('tms_user');
+if (user) {
+  document.getElementById('navActions').innerHTML =
+    '<a href="dashboard.html" class="btn btn-outline">Dashboard</a>' +
+    '<button class="btn btn-primary" onclick="logout()">Logout</button>';
+}
+function logout() {
+  localStorage.removeItem('tms_user');
+  location.reload();
+}
+</script>
+</body>
+</html>

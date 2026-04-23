@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<title>Book a Trip – VoyageMS</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><span class="logo-icon">✈</span><span class="logo-text">VoyageMS</span></div>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-avatar" id="userAvatar">AJ</div>
+      <div class="user-info">
+        <div class="user-name" id="userName">Alex Johnson</div>
+        <div class="user-role">Traveler</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link" id="nav-dashboard"><span class="link-icon">📊</span> Dashboard</a>
+      <a href="booking.html" class="sidebar-link active" id="nav-booking"><span class="link-icon">🎫</span> Book Trip</a>
+      <a href="tracking.html" class="sidebar-link" id="nav-tracking"><span class="link-icon">🗺️</span> Track Trip</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-link logout-btn" onclick="logout()"><span class="link-icon">🚪</span> Logout</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <h1 class="page-title">Book a Trip</h1>
+        <p class="page-sub">Fill in the details below to reserve your journey.</p>
+      </div>
+    </header>
+
+    <div class="booking-layout">
+      <!-- Form -->
+      <div class="booking-form-card">
+        <div id="bookingAlert" class="alert hidden"></div>
+        <div id="bookingSuccess" class="success-banner hidden">
+          <div class="success-icon">🎉</div>
+          <h3>Booking Confirmed!</h3>
+          <p id="successMsg"></p>
+          <div class="success-actions">
+            <a href="dashboard.html" class="btn btn-primary">View Dashboard</a>
+            <button class="btn btn-outline" onclick="resetForm()">Book Another</button>
+          </div>
+        </div>
+
+        <form id="bookingForm" class="booking-form">
+          <h2>Trip Details</h2>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="source">From (Source) *</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🛫</span>
+                <input type="text" id="source" placeholder="e.g. New Delhi" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="destination">To (Destination) *</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🛬</span>
+                <input type="text" id="destination" placeholder="e.g. Mumbai" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="travelDate">Travel Date *</label>
+              <div class="input-wrapper">
+                <span class="input-icon">📅</span>
+                <input type="date" id="travelDate" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="travelType">Mode of Travel *</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🚌</span>
+                <select id="travelType" required>
+                  <option value="">Select type...</option>
+                  <option value="Flight">✈ Flight</option>
+                  <option value="Express Train">🚄 Express Train</option>
+                  <option value="Train">🚂 Train</option>
+                  <option value="Bus">🚌 Bus</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="passengers">Passengers</label>
+            <div class="input-wrapper">
+              <span class="input-icon">👥</span>
+              <input type="number" id="passengers" value="1" min="1" max="9">
+            </div>
+          </div>
+
+          <div class="price-preview" id="pricePreview">
+            <span>Estimated Price</span>
+            <span class="price-amount" id="estimatedPrice">Select travel type</span>
+          </div>
+
+          <div class="payment-section" style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+            <h2>Payment Details</h2>
+            <div class="form-group">
+              <label for="paymentMethod">Payment Method *</label>
+              <div class="input-wrapper">
+                <span class="input-icon">💳</span>
+                <select id="paymentMethod" required>
+                  <option value="Credit Card">Credit Card</option>
+                  <option value="Debit Card">Debit Card</option>
+                  <option value="UPI">UPI</option>
+                  <option value="Net Banking">Net Banking</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2" id="cardDetailsSection">
+              <div class="form-group">
+                <label for="cardNumber">Card Number *</label>
+                <div class="input-wrapper">
+                  <span class="input-icon">🔢</span>
+                  <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="cardExpiry">Expiry *</label>
+                  <div class="input-wrapper">
+                    <span class="input-icon">📆</span>
+                    <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="cardCvv">CVV *</label>
+                  <div class="input-wrapper">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="cardCvv" placeholder="123" maxlength="3" required>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg" id="bookBtn">
+            Confirm Booking
+          </button>
+        </form>
+      </div>
+
+      <!-- Side info -->
+      <div class="booking-info-panel">
+        <div class="info-card">
+          <h3>📋 Booking Tips</h3>
+          <ul class="tips-list">
+            <li>Book at least 3 days in advance for best prices.</li>
+            <li>Flights are fastest but trains are more scenic.</li>
+            <li>All bookings include real-time GPS tracking.</li>
+            <li>You can cancel before departure from the dashboard.</li>
+          </ul>
+        </div>
+        <div class="info-card popular-routes">
+          <h3>🔥 Popular Routes</h3>
+          <div class="route-chips">
+            <button class="route-chip" onclick="fillRoute('New Delhi','Mumbai')">Delhi → Mumbai</button>
+            <button class="route-chip" onclick="fillRoute('Mumbai','Goa')">Mumbai → Goa</button>
+            <button class="route-chip" onclick="fillRoute('Bangalore','Chennai')">Bangalore → Chennai</button>
+            <button class="route-chip" onclick="fillRoute('Kolkata','Delhi')">Kolkata → Delhi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent bookings -->
+    <div class="section-card" style="margin-top:2rem;">
+      <div class="section-card-header">
+        <h2>Your Recent Bookings</h2>
+        <a href="dashboard.html" class="btn btn-sm btn-outline">View All</a>
+      </div>
+      <div class="table-wrapper">
+        <table class="booking-table">
+          <thead>
+            <tr><th>ID</th><th>Route</th><th>Date</th><th>Type</th><th>Price</th><th>Status</th></tr>
+          </thead>
+          <tbody id="recentTableBody">
+            <tr><td colspan="6" class="loading-state">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

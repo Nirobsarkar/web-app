@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<title>Dashboard – VoyageMS</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+<div class="app-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">✈</span>
+      <span class="logo-text">VoyageMS</span>
+    </div>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-avatar" id="userAvatar">AJ</div>
+      <div class="user-info">
+        <div class="user-name" id="userName">Alex Johnson</div>
+        <div class="user-role">Traveler</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link active" id="nav-dashboard">
+        <span class="link-icon">📊</span> Dashboard
+      </a>
+      <a href="booking.html" class="sidebar-link" id="nav-booking">
+        <span class="link-icon">🎫</span> Book Trip
+      </a>
+      <a href="tracking.html" class="sidebar-link" id="nav-tracking">
+        <span class="link-icon">🗺️</span> Track Trip
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-link logout-btn" onclick="logout()">
+        <span class="link-icon">🚪</span> Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-sub">Welcome back, <span id="greetName">Alex</span>! Here's your travel overview.</p>
+      </div>
+      <div class="topbar-actions">
+        <a href="booking.html" class="btn btn-primary">+ New Booking</a>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card stat-blue">
+        <div class="stat-card-icon">🎫</div>
+        <div class="stat-card-info">
+          <div class="stat-card-num" id="statTotal">0</div>
+          <div class="stat-card-label">Total Bookings</div>
+        </div>
+      </div>
+      <div class="stat-card stat-green">
+        <div class="stat-card-icon">✈️</div>
+        <div class="stat-card-info">
+          <div class="stat-card-num" id="statActive">0</div>
+          <div class="stat-card-label">Active Trips</div>
+        </div>
+      </div>
+      <div class="stat-card stat-orange">
+        <div class="stat-card-icon">⏳</div>
+        <div class="stat-card-info">
+          <div class="stat-card-num" id="statPending">0</div>
+          <div class="stat-card-label">Pending</div>
+        </div>
+      </div>
+      <div class="stat-card stat-purple">
+        <div class="stat-card-icon">✅</div>
+        <div class="stat-card-info">
+          <div class="stat-card-num" id="statCompleted">0</div>
+          <div class="stat-card-label">Completed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Trips -->
+    <div class="section-card">
+      <div class="section-card-header">
+        <h2>Active Trips</h2>
+        <a href="tracking.html" class="btn btn-sm btn-outline">Live Tracking →</a>
+      </div>
+      <div id="activeTrips" class="trip-list">
+        <div class="loading-state">Loading trips...</div>
+      </div>
+    </div>
+
+    <!-- Booking History -->
+    <div class="section-card">
+      <div class="section-card-header">
+        <h2>Booking History</h2>
+        <a href="booking.html" class="btn btn-sm btn-primary">+ New</a>
+      </div>
+      <div class="table-wrapper">
+        <table class="booking-table" id="bookingTable">
+          <thead>
+            <tr>
+              <th>ID</th><th>From</th><th>To</th><th>Date</th><th>Type</th><th>Price</th><th>Status</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="bookingTableBody">
+            <tr><td colspan="8" class="loading-state">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script>
+requireAuth();
+loadDashboard();
+
+async function loadDashboard() {
+  const user = getUser();
+  if (!user) return;
+  document.getElementById('userName').textContent = user.name;
+  document.getElementById('greetName').textContent = user.name.split(' ')[0];
+  document.getElementById('userAvatar').textContent = user.avatar || user.name.slice(0,2).toUpperCase();
+
+  try {
+    let bookings = [];
+    try {
+      const res = await fetch(`/api/bookings/${user.id}`);
+      const data = await res.json();
+      if (data.success) bookings = data.bookings;
+    } catch(e) {
+      console.log('Backend not available, using static data');
+      bookings = JSON.parse(localStorage.getItem('tms_bookings')) || [
+        { id: "BK001", source: "New Delhi", destination: "Mumbai", date: "2026-04-25", status: "Active", type: "Express Train", price: 2450 },
+        { id: "BK002", source: "Mumbai", destination: "Goa", date: "2026-04-28", status: "Pending", type: "Bus", price: 890 }
+      ];
+      // Save static ones so they persist
+      if (!localStorage.getItem('tms_bookings')) localStorage.setItem('tms_bookings', JSON.stringify(bookings));
+    }
+
+    const active = bookings.filter(b => b.status === 'Active');
+    const pending = bookings.filter(b => b.status === 'Pending');
+    const completed = bookings.filter(b => b.status === 'Completed');
+
+    document.getElementById('statTotal').textContent = bookings.length;
+    document.getElementById('statActive').textContent = active.length;
+    document.getElementById('statPending').textContent = pending.length;
+    document.getElementById('statCompleted').textContent = completed.length;
+
+    // Active trips
+    const activeEl = document.getElementById('activeTrips');
+    if (active.length === 0 && pending.length === 0) {
+      activeEl.innerHTML = '<div class="empty-state"><span>🎫</span><p>No active trips. <a href="booking.html">Book one!</a></p></div>';
+    } else {
+      activeEl.innerHTML = [...active, ...pending].map(b => `
+        <div class="trip-card">
+          <div class="trip-route">
+            <span class="trip-city">${b.source}</span>
+            <span class="trip-arrow">✈ ──────── ✈</span>
+            <span class="trip-city">${b.destination}</span>
+          </div>
+          <div class="trip-meta">
+            <span class="trip-type">${b.type}</span>
+            <span class="trip-date">📅 ${b.date}</span>
+            <span class="badge badge-${b.status.toLowerCase()}">${b.status}</span>
+          </div>
+          <a href="tracking.html" class="btn btn-sm btn-primary">Track Live</a>
+        </div>
+      `).join('');
+    }
+
+    // Table
+    const tbody = document.getElementById('bookingTableBody');
+    if (bookings.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No bookings yet.</td></tr>';
+    } else {
+      tbody.innerHTML = bookings.map(b => `
+        <tr>
+          <td><code>${b.id}</code></td>
+          <td>${b.source}</td>
+          <td>${b.destination}</td>
+          <td>${b.date}</td>
+          <td>${b.type}<br><small style="color: var(--text-muted);">${b.paymentMethod || 'N/A'}</small></td>
+          <td>₹${b.price.toLocaleString()}</td>
+          <td><span class="badge badge-${b.status.toLowerCase()}">${b.status}</span></td>
+          <td>
+            ${b.status !== 'Cancelled' && b.status !== 'Completed'
+              ? `<button class="btn btn-sm btn-danger" onclick="cancelBooking('${b.id}')">Cancel</button>`
+              : `<span class="text-muted">—</span>`}
+          </td>
+        </tr>
+      `).join('');
+    }
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+async function cancelBooking(id) {
+  if (!confirm('Cancel this booking?')) return;
+  try {
+    const res = await fetch(`/api/bookings/${id}`, { method: 'DELETE' });
+    const data = await res.json();
+    if (data.success) loadDashboard();
+  } catch(e) {
+    let bookings = JSON.parse(localStorage.getItem('tms_bookings')) || [];
+    bookings = bookings.filter(b => b.id !== id);
+    localStorage.setItem('tms_bookings', JSON.stringify(bookings));
+    loadDashboard();
+  }
+}
+
+function logout() {
+  localStorage.removeItem('tms_user');
+  window.location.href = 'login.html';
+}
+</script>
+</body>
+</html>
